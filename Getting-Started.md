@@ -17,8 +17,8 @@ __For the first installation on your development machine__
 1. docker-compose -f dev.yml up
 
 The pre-configured parameters
-webapp container user : dev_user
-database name : dev_db
-database user : dev_db_user
-database password : devpass
-database root pass : rootpass
+* webapp container user : dev_user
+* database name : dev_db
+* database user : dev_db_user
+* database password : devpass
+* database root pass : rootpass
