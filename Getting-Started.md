@@ -1,8 +1,3 @@
-__You are going to need__
-* Docker (Linux) or Docker Desktop (Windows/MacOS) : https://docs.docker.com/install/
-* A Docker Hub account : https://hub.docker.com/
-* Git
-
 __For the first installation on your development machine__
 1. Clone the repository : `git pull https://github.com/a-shine/dockerised-django-template.git`
 1. Enter into the repository : `cd dockerised-django-template`
