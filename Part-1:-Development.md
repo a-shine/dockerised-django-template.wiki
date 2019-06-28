@@ -29,3 +29,9 @@ __Pre-configured parameters__
 | database user          | dev_db_user |
 | database password      | devpasswd   |
 | database root password | rootpasswd  |
+
+### Once installed (or you execute `down -v`)
+1. Enter into the repository: `cd dockerised-django-template`
+* Intialise all the containers: `docker-compose -f dev.yml up`, `Ctrl+c` to "gracefully stop" the container, `docker-compose -f dev.yml down` to turn off all the container
+* Initialise a specefic container (and all the containers it depends on): docker-compose -f dev.yml up [service]
+* Initialise an interactive shell (where you can interact with the Django manage.py e.g. `python manage.py createsuperuser`...): `docker-compose -f dev.yml run --rm [SERVICE] bash`
