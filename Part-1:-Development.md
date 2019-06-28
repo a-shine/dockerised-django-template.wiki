@@ -19,7 +19,7 @@ __Pre-configured parameters__
 
 |     |     |
 | --- | --- |
-| Webapp container user | dev_user |
+| webapp container user | dev_user |
 
 * MySQL (Docker-Compose dev.yml)
 
