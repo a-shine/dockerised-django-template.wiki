@@ -14,10 +14,10 @@ To stop running __containers__:
 
 `docker-compose -f [PARAMETERS.yml] down`
 
-To remove linked __volumes__ (WARNING : this will delete all stored data e.g. database information):
+To remove linked __volumes__ (WARNING: this will delete all stored data e.g. database information):
 
 `docker-compose -f [PARAMETERS.yml] down -v`
 
 To run an __interactive bash__ of a __service__:
 
-`docker-compose -f [PARAMETERS.yml] run --rm [SERVICE] bash` 
+`docker-compose -f [PARAMETERS.yml] run --rm [SERVICE] bash` - type `exit` to quit the bash
