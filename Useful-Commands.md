@@ -4,7 +4,7 @@ To build an __image__:
 
 To start all __containers__ listed in __services__:
 
-`docker-compose -f [PARAMETERS.yml] up` - full command line output
+`docker-compose -f [PARAMETERS.yml] up`
 
 To start specific __container__ listed in __services__:
 
@@ -21,3 +21,7 @@ To remove linked __volumes__ (WARNING: this will delete all stored data e.g. dat
 To run an __interactive bash__ of a __service__:
 
 `docker-compose -f [PARAMETERS.yml] run --rm [SERVICE] bash` - type `exit` to quit the bash
+
+To "gracefully stop" an "upped" container:
+
+`Ctrl+c`
