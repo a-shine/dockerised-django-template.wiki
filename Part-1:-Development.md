@@ -14,6 +14,7 @@
 __If the installation is successful, when all the containers are `up` and you navigate to http://127.0.0.1:8000 in your browser the default Django page should load.__
 
 To simplify initial installation there are pre-configured parameters such as usernames and passwords in this template. This is fine on your local machine while developing __BUT SHOULD NOT BE USED IN PRODUCTION__. Take a look at the production page to configure your parameters.
+
 __Pre-configured parameters__
 * Container (Dockerfile)
 
