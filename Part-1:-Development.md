@@ -43,4 +43,4 @@ These pre-configurations are set in the /dev.yml file.
 1. Initialise an interactive shell (where you can interact with the Django manage.py): `docker-compose -f dev.yml run --rm webapp bash`
 1. Generate default tables in the database: `python manage.py makemigrations` & `python manage.py migrate` 
 1. Create an admin user: `python manage.py createsuperuser`
-1. Create first app: `python manage.py startapp [APP NAME]`
+1. Create an app: `python manage.py startapp [APP NAME]`
