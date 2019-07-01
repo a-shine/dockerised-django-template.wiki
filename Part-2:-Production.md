@@ -29,17 +29,15 @@ On a clean Ubuntu server installation as root.
         1. Change the `[USER]` to your preference
     1. In `/docker/prod/webapp/Dockerfile`
         1. Change the `[USER]` to your preference
-    1. In `/dev.yml`
+    1. In `/prod.yml`
         1. Set the `MYSQL_ROOT_PASSWORD`
         1. Set the `MYSQL_DATABASE`
         1. Set the `MYSQL_USER`
         1. Set the `MYSQL_PASSWORD`
         1. Modify the `[USER]` in the `volumes` parameter within the `webapp` service
     1. In `/webapp/webapp/settings/base.py`
-        1. Add the database parameters as set above in the `/dev.yml` file
         1. Set the `CELERY_TIMEZONE` appropriately
-    1. In `/webapp/webapp/settings/dev.py`
-        1. Assign a `SECRET_KEY`
+   
 1. Create production ready Django settings file
     1. Create a prod.py fine in /webapp/webapp/settings/prod.py
 ```python
