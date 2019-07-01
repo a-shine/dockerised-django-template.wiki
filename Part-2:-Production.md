@@ -24,10 +24,52 @@ On a clean Ubuntu server installation as root.
     1. Install Docker: `sudo apt-get install docker`
     1. Add USER to docker group: `usermod -aG docker [USER]`
 1. Clone Dockerised Django repository from github
+1. The following files need to be modified before the Docker image can be put into production:
+    1. In [`/docker/dev/webapp/Dockerfile`](https://github.com/a-shine/dockerised-django-template/blob/master/.gitignore)
+        1. Change the `[USER]` to your preference
+    1. In `/docker/prod/webapp/Dockerfile`
+        1. Change the `[USER]` to your preference
+    1. In `/dev.yml`
+        1. Set the `MYSQL_ROOT_PASSWORD`
+        1. Set the `MYSQL_DATABASE`
+        1. Set the `MYSQL_USER`
+        1. Set the `MYSQL_PASSWORD`
+        1. Modify the `[USER]` in the `volumes` parameter within the `webapp` service
+    1. In `/webapp/webapp/settings/base.py`
+        1. Add the database parameters as set above in the `/dev.yml` file
+        1. Set the `CELERY_TIMEZONE` appropriately
+    1. In `/webapp/webapp/settings/dev.py`
+        1. Assign a `SECRET_KEY`
+1. Create production ready Django settings file
+    1. Create a prod.py fine in /webapp/webapp/settings/prod.py
+```python
+from webapp.settings.base import *
 
-Set production parameters
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = '[SECRET KEY]'
 
-Create production ready Django settings file
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = True
+
+ALLOWED_HOSTS = [
+	'127.0.0.1'
+]
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': '[DATABASE NAME]',
+        'USER': 'DATABASE USERNAME',
+        'PASSWORD': 'DATABASE PASSWORD',
+        'HOST': 'db_main',
+        'PORT': '3306',
+        'OPTIONS': {'charset': 'utf8mb4'},
+    },
+}
+
+STATIC_URL='/static/'
+STATIC_ROOT=os.path.join(BASE_DIR, 'static/')
+```
 
 lauch plateforme (in detached mode - daemonised)
 
