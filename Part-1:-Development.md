@@ -6,7 +6,7 @@ __On first installation__
     1. In `/webapp/webapp/settings/base.py`
         1. Set the `CELERY_TIMEZONE` appropriately (if not the Celery-Beat scheduling may not behave as intended)
     1. In `/webapp/webapp/settings/dev.py`
-        1. Assign a `SECRET_KEY`
+        1. Assign a `SECRET_KEY` (you can generate one [here](https://www.miniwebtool.com/django-secret-key-generator/)
 1. Build the Docker development image: `docker-compose -f dev.yml build`
 1. Initialise the database: `docker-compose -f dev.yml up db_main`, wait till you see "mysqld: ready for connections" in the output and then `Ctrl+c` to "gracefully stop" the container
 
