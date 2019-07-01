@@ -69,5 +69,5 @@ On a clean Ubuntu server installation as root.
     1. Set the `SECRET_KEY` 
     1. Fill in the database name, username and password according to what you set in the /prod.yml file
 1. Lauch the plateform (in detached mode - daemonised)
-    1. `docke-compose -f prod.yml build`
+    1. `docker-compose -f prod.yml build`
     1. `docker-compode -f prod.yml up -d`
