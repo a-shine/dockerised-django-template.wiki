@@ -11,9 +11,14 @@ __On first installation__
 1. Initialise the database: `docker-compose -f dev.yml up db_main`, wait till you see "mysqld: ready for connections" in the output and then `Ctrl+c` to "gracefully stop" the container
 
 __Once installed__
-1. Intialise all the containers: `docker-compose -f dev.yml up`, `Ctrl+c` to "gracefully stop" the containers, `docker-compose -f dev.yml down` to turn off all the containers
+* Intialise all the containers: `docker-compose -f dev.yml up`, `Ctrl+c` to "gracefully stop" the containers, `docker-compose -f dev.yml down` to turn off all the containers
+* Initialise a specefic container (and all the containers it depends on): `docker-compose -f dev.yml up [service]`
+* Initialise an interactive shell (where you can interact with the Django manage.py e.g. `python manage.py createsuperuser`...): `docker-compose -f dev.yml run --rm webapp bash`
 
 __If the installation is successful, when all the containers are "up" and you navigate to http://127.0.0.1:8000 in your browser the default Django page should load.__
+
+If you want to clear and reset your databases run: `docker-compose -f dev.yml down -v`. However, this means you need to re-initialise your database before "upping" everything. Repeat this stage of the initial setup:
+* Initialise the database: `docker-compose -f dev.yml up db_main`, wait till you see "mysqld: ready for connections" in the output and then `Ctrl+c` to "gracefully stop" the container
 
 ### Pre-configured parameters
 
@@ -34,11 +39,8 @@ This pre-configuration is set in the /docker/dev/webapp/Dockerfile file.
 
 These pre-configurations are set in the /dev.yml file.
 
-### Once the databases have succefully initiated (and as long as you don't run the `down -v` commande)
-1. Enter into the repository: `cd dockerised-django-template`
-    * Intialise all the containers: `docker-compose -f dev.yml up`, `Ctrl+c` to "gracefully stop" the containers, `docker-compose -f dev.yml down` to turn off all the containers
-    * Initialise a specefic container (and all the containers it depends on): `docker-compose -f dev.yml up [service]`
-    * Initialise an interactive shell (where you can interact with the Django manage.py e.g. `python manage.py createsuperuser`...): `docker-compose -f dev.yml run --rm webapp bash`
-
-If you want to clear and reset your databases run: `docker-compose -f dev.yml down -v`. However, this means you need to re-initialise your database before "upping" everything (else you will get errors). Repeat this stage of the initial setup:
-* Initialise the database: `docker-compose -f dev.yml up db_main`, wait till you see "mysqld: ready for connections" in the output and then `Ctrl+c` to "gracefully stop" the container
+### Getting started with Django
+1. Initialise an interactive shell (where you can interact with the Django manage.py e.g. `python manage.py createsuperuser`...): `docker-compose -f dev.yml run --rm webapp bash`
+1. Generate default tables in the database: `python manage.py makemigrations` & `python manage.py migrate` 
+1. Create an admin user: `python manage.py createsuperuser`
+1. Create first app: `python manage.py startapp [APP NAME]`
