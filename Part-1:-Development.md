@@ -3,9 +3,9 @@ __On first installation__
 1. Clone the repository: `git clone https://github.com/a-shine/dockerised-django-template.git`
 1. Enter into the repository: `cd dockerised-django-template`
 1. The following files need to be modified before the Docker development image can be built
-    1. In `/webapp/webapp/settings/base.py`
+    1. In [`/webapp/webapp/settings/base.py`](https://github.com/a-shine/dockerised-django-template/blob/master/webapp/webapp/settings/base.py)
         1. Set the `CELERY_TIMEZONE` appropriately (if not the Celery-Beat scheduling may not behave as intended)
-    1. In `/webapp/webapp/settings/dev.py`
+    1. In [`/webapp/webapp/settings/dev.py`](https://github.com/a-shine/dockerised-django-template/blob/master/webapp/webapp/settings/dev.py)
         1. Assign a `SECRET_KEY` (you can generate one [here](https://www.miniwebtool.com/django-secret-key-generator/))
 1. Build the Docker development image: `docker-compose -f dev.yml build`
 1. Initialise the database: `docker-compose -f dev.yml up db_main`, wait till you see "mysqld: ready for connections" in the output and then `Ctrl+c` to "gracefully stop" the container
@@ -28,7 +28,7 @@ To simplify initial setup there are pre-configured parameters such as usernames 
 | --- | --- |
 | Webapp User | dev_user |
 
-This pre-configuration is set in the /docker/dev/webapp/Dockerfile file.
+This pre-configuration is set in the [`/docker/dev/webapp/Dockerfile`](https://github.com/a-shine/dockerised-django-template/blob/master/docker/dev/webapp/Dockerfile) file.
 
 |  Database |     |
 | --- | --- |
@@ -37,7 +37,7 @@ This pre-configuration is set in the /docker/dev/webapp/Dockerfile file.
 | Password      | devpasswd   |
 | Root Password | rootpasswd  |
 
-These pre-configurations are set in the /dev.yml file.
+These pre-configurations are set in the [`/dev.yml`](https://github.com/a-shine/dockerised-django-template/blob/master/dev.yml) file.
 
 ### Getting started with Django
 1. Initialise an interactive shell (where you can interact with the Django manage.py): `docker-compose -f dev.yml run --rm webapp bash`
