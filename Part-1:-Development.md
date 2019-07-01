@@ -1,5 +1,5 @@
 ### Initial Setup
-1. Clone the repository: `git pull https://github.com/a-shine/dockerised-django-template.git`
+1. Clone the repository: `git clone https://github.com/a-shine/dockerised-django-template.git`
 1. Enter into the repository: `cd dockerised-django-template`
 1. The following files need to be modified before the Docker development image can be built
     1. In `/webapp/webapp/settings/base.py`
