@@ -9,6 +9,7 @@ __On first installation__
         1. Assign a `SECRET_KEY`
 1. Build the Docker development image: `docker-compose -f dev.yml build`
 1. Initialise the database: `docker-compose -f dev.yml up db_main`, wait till you see "mysqld: ready for connections" in the output and then `Ctrl+c` to "gracefully stop" the container
+
 __Once installed__
 1. Intialise all the containers: `docker-compose -f dev.yml up`, `Ctrl+c` to "gracefully stop" the containers, `docker-compose -f dev.yml down` to turn off all the containers
 
