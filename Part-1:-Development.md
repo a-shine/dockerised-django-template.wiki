@@ -17,7 +17,7 @@ __Once installed__
 
 __If the installation is successful, when all the containers are "up" and you navigate to http://127.0.0.1:8000 in your browser the default Django page should load.__
 
-If you want to clear and reset your databases run: `docker-compose -f dev.yml down -v`. However, this means you need to re-initialise your database before "upping" everything. Repeat this stage of the initial setup:
+If you want to clear and reset your databases run: `docker-compose -f dev.yml down -v`. However, this means you need to re-initialise your database before "upping" everything. Repeat this stage of the first time installation:
 * Initialise the database: `docker-compose -f dev.yml up db_main`, wait till you see "mysqld: ready for connections" in the output and then `Ctrl+c` to "gracefully stop" the container
 
 ### Pre-configured parameters
