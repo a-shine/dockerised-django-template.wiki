@@ -25,18 +25,18 @@ On a clean Ubuntu server installation as root.
     1. Add USER to docker group: `usermod -aG docker [USER]`
 1. Clone Dockerised Django repository from github
 1. The following files need to be modified before the Docker image can be put into production
-    1. In [`/docker/prod/webapp/Dockerfile`](https://github.com/a-shine/dockerised-django-template/blob/master/.gitignore)
+    1. In [`/docker/prod/webapp/Dockerfile`](https://github.com/a-shine/dockerised-django-template/blob/master/docker/prod/webapp/Dockerfile)
         1. Change the `[USER]` to your preference
-    1. In `/prod.yml`
+    1. In [`/prod.yml`](https://github.com/a-shine/dockerised-django-template/blob/master/prod.yml)
         1. Set the `MYSQL_ROOT_PASSWORD`
         1. Set the `MYSQL_DATABASE`
         1. Set the `MYSQL_USER`
         1. Set the `MYSQL_PASSWORD`
         1. Modify the `[USER]` in the `volumes` parameter within the `webapp` service
-    1. In `/webapp/webapp/settings/base.py`
+    1. In [`/webapp/webapp/settings/base.py`](https://github.com/a-shine/dockerised-django-template/blob/master/webapp/webapp/settings/base.py)
         1. Set the `CELERY_TIMEZONE` appropriately
 1. Create production ready Django settings file
-    1. Create a prod.py fine in /webapp/webapp/settings/
+    1. Create a prod.py fine in [`/webapp/webapp/settings/`](https://github.com/a-shine/dockerised-django-template/tree/master/webapp/webapp/settings)
     1. Use this as a template for the prod.py file
         ```python
         from webapp.settings.base import *
