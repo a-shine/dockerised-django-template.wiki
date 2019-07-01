@@ -25,6 +25,10 @@ disable root
 
 pull dockerised project from github
 
+Set production parameters
+
+Create production ready Django settings file
+
 lauch plateforme (in detached mode - daemonised)
 
 `docke-compose -f prod.yml build`
