@@ -24,10 +24,8 @@ On a clean Ubuntu server installation as root.
     1. Install Docker: `sudo apt-get install docker`
     1. Add USER to docker group: `usermod -aG docker [USER]`
 1. Clone Dockerised Django repository from github
-1. The following files need to be modified before the Docker image can be put into production:
-    1. In [`/docker/dev/webapp/Dockerfile`](https://github.com/a-shine/dockerised-django-template/blob/master/.gitignore)
-        1. Change the `[USER]` to your preference
-    1. In `/docker/prod/webapp/Dockerfile`
+1. The following files need to be modified before the Docker image can be put into production
+    1. In [`/docker/prod/webapp/Dockerfile`](https://github.com/a-shine/dockerised-django-template/blob/master/.gitignore)
         1. Change the `[USER]` to your preference
     1. In `/prod.yml`
         1. Set the `MYSQL_ROOT_PASSWORD`
@@ -37,40 +35,39 @@ On a clean Ubuntu server installation as root.
         1. Modify the `[USER]` in the `volumes` parameter within the `webapp` service
     1. In `/webapp/webapp/settings/base.py`
         1. Set the `CELERY_TIMEZONE` appropriately
-   
 1. Create production ready Django settings file
-    1. Create a prod.py fine in /webapp/webapp/settings/prod.py
-```python
-from webapp.settings.base import *
+    1. Create a prod.py fine in /webapp/webapp/settings/
+    1. Use this as a template for the prod.py file
+        ```python
+        from webapp.settings.base import *
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '[SECRET KEY]'
+        # SECURITY WARNING: keep the secret key used in production secret!
+        SECRET_KEY = '[SECRET KEY]'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+        # SECURITY WARNING: don't run with debug turned on in production!
+        DEBUG = True
 
-ALLOWED_HOSTS = [
-	'127.0.0.1'
-]
+        ALLOWED_HOSTS = [
+        	'127.0.0.1'
+        ]
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': '[DATABASE NAME]',
-        'USER': 'DATABASE USERNAME',
-        'PASSWORD': 'DATABASE PASSWORD',
-        'HOST': 'db_main',
-        'PORT': '3306',
-        'OPTIONS': {'charset': 'utf8mb4'},
-    },
-}
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.mysql',
+                'NAME': '[DATABASE NAME]',
+                'USER': '[DATABASE USERNAME]',
+                'PASSWORD': '[DATABASE PASSWORD]',
+                'HOST': 'db_main',
+                'PORT': '3306',
+                'OPTIONS': {'charset': 'utf8mb4'},
+            },
+        }
 
-STATIC_URL='/static/'
-STATIC_ROOT=os.path.join(BASE_DIR, 'static/')
-```
-
-lauch plateforme (in detached mode - daemonised)
-
-`docke-compose -f prod.yml build`
-
-`docker-compode -f prod.yml up -d`
+        STATIC_URL='/static/'
+        STATIC_ROOT=os.path.join(BASE_DIR, 'static/')
+        ```
+    1. Set the `SECRET_KEY` 
+    1. Fill in the database name, username and password according to what you set in the /prod.yml file
+1. Lauch the plateform (in detached mode - daemonised)
+    1. `docke-compose -f prod.yml build`
+    1. `docker-compode -f prod.yml up -d`
