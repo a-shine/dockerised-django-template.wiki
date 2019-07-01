@@ -1,4 +1,5 @@
-### Initial Setup
+### Setup
+__On first installation__
 1. Clone the repository: `git clone https://github.com/a-shine/dockerised-django-template.git`
 1. Enter into the repository: `cd dockerised-django-template`
 1. The following files need to be modified before the Docker development image can be built
@@ -8,6 +9,7 @@
         1. Assign a `SECRET_KEY`
 1. Build the Docker development image: `docker-compose -f dev.yml build`
 1. Initialise the database: `docker-compose -f dev.yml up db_main`, wait till you see "mysqld: ready for connections" in the output and then `Ctrl+c` to "gracefully stop" the container
+__Once installed__
 1. Intialise all the containers: `docker-compose -f dev.yml up`, `Ctrl+c` to "gracefully stop" the containers, `docker-compose -f dev.yml down` to turn off all the containers
 
 __If the installation is successful, when all the containers are "up" and you navigate to http://127.0.0.1:8000 in your browser the default Django page should load.__
