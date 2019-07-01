@@ -9,7 +9,7 @@ On a clean Ubuntu server installation as root.
     1. `sudo sed -i 's/PermitRootLogin yes/PermitRootLogin no/g' /etc/ssh/sshd_config`
     1. `sudo systemctl restart sshd`
 1. Change the default SSH port (ie. port 22) to another __unused__ one
-    1. `sudo sed -i 's/Port 22/Port [PORT NUMBER]/g' /etc/ssh/sshd_config`
+    1. `sudo sed -i 's/#Port 22/Port [PORT NUMBER]/g' /etc/ssh/sshd_config`
     1. `sudo /etc/init.d/ssh restart`
     1. Restart SSH session with appropriate port
 1. Firewall setup
