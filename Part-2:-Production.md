@@ -35,7 +35,7 @@ On a clean Ubuntu server installation as root.
     [USER] sudo docker
     ```
 ### Docker-Compose Setup
-1. Install/Update Docker-Compose: `sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose`
+1. Install/Update Docker-Compose: ```sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose```
 1. Set permissions: `sudo chmod +x /usr/local/bin/docker-compose`
 1. Verify installation: `docker-compose --version`
     ```bash
