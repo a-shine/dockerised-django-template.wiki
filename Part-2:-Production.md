@@ -68,7 +68,7 @@ On a clean Ubuntu server installation as root.
         DEBUG = True
 
         ALLOWED_HOSTS = [
-        	'127.0.0.1'
+        	'[SERVER IP//SERVER DOMAIN]'
         ]
 
         DATABASES = {
