@@ -34,10 +34,15 @@ On a clean Ubuntu server installation as root.
     output:
     [USER] sudo docker
     ```
-### Docker-Compose Installation
-1. Docker setup 
-    1. Install Docker: `sudo apt-get install docker`
-    1. Add USER to docker group: `usermod -aG docker [USER]`
+### Docker-Compose Setup
+1. Install/Update Docker-Compose: `sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose`
+1. Set permissions: `sudo chmod +x /usr/local/bin/docker-compose`
+1. Verify installation: `docker-compose --version`
+    ```bash
+    output:
+    docker-compose version [VERSION NUMBER], build [BUILD NUMBER]
+    ```
+### Dockerised Django Setup
 1. Clone Dockerised Django repository from github
 1. The following files need to be modified before the Docker image can be put into production
     1. In [`/docker/prod/webapp/Dockerfile`](https://github.com/a-shine/dockerised-django-template/blob/master/docker/prod/webapp/Dockerfile)
