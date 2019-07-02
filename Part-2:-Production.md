@@ -90,4 +90,5 @@ On a clean Ubuntu server installation as root.
     1. Fill in the database name, username and password according to what you set in the /prod.yml file
 1. Lauch the plateform (in detached mode - daemonised)
     1. `docker-compose -f prod.yml build`
-    1. `docker-compode -f prod.yml up -d`
+    1. `docker-compose -f prod.yml up db_main`, wait till output: `mysqld: ready for connection`, `Ctrl+c` to "gracefully stop"
+    1. `docker-compose -f prod.yml up -d`
