@@ -1,4 +1,4 @@
-### Setup
+### Initial Server Setup
 On a clean Ubuntu server installation as root.
 1. Make sure everything is up to date: `apt-get update && apt-get upgrade`
 1. User setup
@@ -20,6 +20,21 @@ On a clean Ubuntu server installation as root.
     1. `sudo ufw allow 80`
     1. `sudo ufw allow 443`
     1. `sudo ufw enable`
+### Docker Setup
+1. Install dependencies `sudo apt install apt-transport-https ca-certificates curl software-properties-common`
+1. Ddd the GPG key for the official Docker repository to your system: `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+1. Add Docker install url to package manager: `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"`
+1. Update package manager list: `sudo apt update`
+1. Install Docker: `sudo apt install docker-ce`
+1. Check if Docker is running: `sudo systemctl status docker`, `Ctrl+c` to exit
+1. Add USER to docker group: `sudo usermod -aG docker [USER]`
+1. Reinitialize login session (for group change to take effect): `su - [USER]`
+1. Check whether USER was added to group: `id -nG`
+    ```bash
+    output:
+    [USER] sudo docker
+    ```
+### Docker-Compose Installation
 1. Docker setup 
     1. Install Docker: `sudo apt-get install docker`
     1. Add USER to docker group: `usermod -aG docker [USER]`
