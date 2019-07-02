@@ -86,7 +86,8 @@ On a clean Ubuntu server installation as root.
         STATIC_URL='/static/'
         STATIC_ROOT=os.path.join(BASE_DIR, 'static/')
         ```
-    1. Set the `SECRET_KEY` 
+    1. Set the `SECRET_KEY`
+    1. Fill in the `ALLOWED_HOSTS`
     1. Fill in the database name, username and password according to what you set in the /prod.yml file
 1. Lauch the plateform (in detached mode - daemonised)
     1. `docker-compose -f prod.yml build`
