@@ -98,9 +98,17 @@ On a clean Ubuntu server installation as root.
         1. Type `exit` to leave the bash
     1. `docker-compose -f prod.yml up -d`, `docker-compose -f prod.yml down` to take the plateforme "down"
 
-### Implementing Continuous Integration (without automated testing)
-1. Login to Docker-Hub account, got to "Account Settings-->Linked Accounts", link Github Account to Docker-Hub
-1. Create a repository in Docker-Hub, in "Build Settings", connect the __Github__ repository you want to put into production to the __Docker-Hub__ repository
-1. Using Watchtower (program that pulls your running docker images and checks for updates on your server)
-    1. Install Watchtower: `docker run -d --name watchtower -v /var/run/docker.sock:/var/run/docker.sock v2tec/watchtower`
-    1. ?
+### Implementing Continuous Integration (/!\ The steps above are required)
+__On the production server:__
+1. `cd && mkdir prod && mkdir github`
+1. `cd github` and `mkdir [PLATEFORME NAME]`, `cd` back to home directory
+1. `cd prod` and `mkdir [PLATEFORME NAME] && cd [PLATEFORME NAME]`
+1. `git init --bare`
+1. `cd hooks && nano post-receive`
+    ```bash
+    #!/bin/sh
+    git --work-tree=/home/linexio/github/[PLATEFORME NAME] --git-dir=/home/linexio/github/version_repo/[PLATEFORME NAME].git checkout -f
+    docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml down
+    docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml build
+    docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml up -d
+    ```
