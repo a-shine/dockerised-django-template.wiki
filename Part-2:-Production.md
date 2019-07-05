@@ -45,18 +45,18 @@ On a clean Ubuntu server installation as root.
 ### Implementing Continuous Integration
 * On the production server
     1. `cd && mkdir prod && mkdir github`
-    1. `cd github` and `mkdir [PLATEFORME NAME]`, `cd` back to home directory
-    1. `cd prod` and `mkdir [PLATEFORME NAME] && cd [PLATEFORME NAME]`
+    1. `cd github` and `mkdir [PLATFORM NAME]`, `cd` back to home directory
+    1. `cd prod` and `mkdir [PLATFORM NAME] && cd [PLATFORM NAME]`
     1. `git init --bare`
     1. `cd hooks && nano post-receive`
         ```bash
         #!/bin/sh
-        git --work-tree=/home/[USER]/github/[PLATEFORME NAME] --git-dir=/home/[USER]/prod/[PLATEFORME NAME].git checkout -f
+        git --work-tree=/home/[USER]/github/[PLATFORM NAME] --git-dir=/home/[USER]/prod/[PLATFORM NAME].git checkout -f
         ```
     1. `chmod +x post-receive`
 * On the dev computer
     1. On first installation 
-        1. `git remote add production ssh://[USER]@[SERVER IP:SSH PORT]/home/[USER]/prod/[PLATEFORME NAME].git`
+        1. `git remote add production ssh://[USER]@[SERVER IP:SSH PORT]/home/[USER]/prod/[PLATFORM NAME].git`
         1. `git push production master`
     1. Every time you want to post an update
         1. `git push production master`
@@ -115,11 +115,11 @@ On a clean Ubuntu server installation as root.
         1. `docker-compose -f prod.yml run --rm webapp bash`
         1. In the bash: `python manage.py collectstatic`
         1. Type `exit` to leave the bash
-    1. `docker-compose -f prod.yml up`, `Ctrl+c` to "gracefully stop", `docker-compose -f prod.yml down` to take the plateforme "down"
+    1. `docker-compose -f prod.yml up`, `Ctrl+c` to "gracefully stop", `docker-compose -f prod.yml down` to take the platform "down"
 1. To launch the platform with continuous integration
     1. Add the following lines to the bottom of the production post-receive file: `nano prod/[PLATFORM NAME]/hooks/post-receive`
         ```bash
-        docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml down
-        docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml build
-        docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml up -d
+        docker-compose -f /home/[USER]/github/[PLATFORM NAME]/prod.yml down
+        docker-compose -f /home/[USER]/github/[PLATFORM NAME]/prod.yml build
+        docker-compose -f /home/[USER]/github/[PLATFORM NAME]/prod.yml up -d
         ```
