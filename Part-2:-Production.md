@@ -56,7 +56,7 @@ On a clean Ubuntu server installation as root.
     1. `chmod +x post-receive`
 * On the dev computer
     1. On first installation 
-        1. `git remote add production ssh://[USER]@[SERVER IP:SSH PORT]/home/[USER]/github/[PLATEFORME NAME]`
+        1. `git remote add production ssh://[USER]@[SERVER IP:SSH PORT]/home/[USER]/prod/[PLATEFORME NAME].git`
         1. `git push production master`
     1. Every time you want to post an update
         1. `git push production master`
