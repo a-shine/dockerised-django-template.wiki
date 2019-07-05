@@ -62,7 +62,7 @@ On a clean Ubuntu server installation as root.
         1. `git push production master`
 
 ### Dockerised Django Setup
-1. The following files need to be modified before the Docker image can be put into production
+1. The following files need to be modified before the Docker image can be put into production, these changes can be made from the dev computer and pushed to the Github origin/production remotes.
     1. In [`/docker/prod/webapp/Dockerfile`](https://github.com/a-shine/dockerised-django-template/blob/master/docker/prod/webapp/Dockerfile)
         1. Change the `[USER]` to your preference
     1. In [`/prod.yml`](https://github.com/a-shine/dockerised-django-template/blob/master/prod.yml)
@@ -73,7 +73,7 @@ On a clean Ubuntu server installation as root.
         1. Modify the `[USER]` in the `volumes` parameter within the `webapp` service
     1. In [`/webapp/webapp/settings/base.py`](https://github.com/a-shine/dockerised-django-template/blob/master/webapp/webapp/settings/base.py)
         1. Set the `CELERY_TIMEZONE` appropriately
-1. Create production ready Django settings file
+1. Create production ready Django settings file, this has to be done directly on the server as the production settings should not be uploaded to Github (it is in the .gitignore)
     1. Create a prod.py fine in [`/webapp/webapp/settings/`](https://github.com/a-shine/dockerised-django-template/tree/master/webapp/webapp/settings)
     1. Use this as a template for the prod.py file
         ```python
