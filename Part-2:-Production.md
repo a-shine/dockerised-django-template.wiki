@@ -96,4 +96,11 @@ On a clean Ubuntu server installation as root.
         1. `docker-compose -f [prod.yml] run --rm webapp bash`
         1. In the bash: `python manage.py collectstatic`
         1. Type `exit` to leave the bash
-    1. `docker-compose -f prod.yml up -d`
+    1. `docker-compose -f prod.yml up -d`, `docker-compose -f prod.yml down` to take the plateforme "down"
+
+### Implementing Continuous Integration (without automated testing)
+1. Login to Docker-Hub account, got to "Account Settings-->Linked Accounts", link Github Account to Docker-Hub
+1. Create a repository in Docker-Hub, in "Build Settings", connect the __Github__ repository you want to put into production to the __Docker-Hub__ repository
+1. Using Watchtower (program that pulls your running docker images and checks for updates on your server)
+    1. Install Watchtower: `docker run -d --name watchtower -v /var/run/docker.sock:/var/run/docker.sock v2tec/watchtower`
+    1. ?
