@@ -112,7 +112,7 @@ On a clean Ubuntu server installation as root.
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml build
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml up -d
         ```
-    1. chmod +x post-receive
+    1. `chmod +x post-receive`
 * On the dev computer
     1. On first installation 
         1. `git remote add production ssh://[USER]@[SERVER IP:SSH PORT]/home/[USER]/github/[PLATEFORME NAME]`
