@@ -107,16 +107,17 @@ On a clean Ubuntu server installation as root.
     1. Set the `SECRET_KEY`
     1. Fill in the `ALLOWED_HOSTS`
     1. Fill in the database name, username and password according to what you set in the /prod.yml file
-1. Lauch the plateform (in detached mode - daemonised)
+1. Test the platform (in detached mode - daemonised)
+    1. `cd && cd github/[PLATFORM NAME]`
     1. `docker-compose -f prod.yml build`
     1. `docker-compose -f prod.yml up db_main`, wait till output: `mysqld: ready for connection`, `Ctrl+c` to "gracefully stop"
-    1. Generate a static file with the correct permissions before lauching plateforme
+    1. Generate a static file with the correct permissions before launching platform
         1. `docker-compose -f prod.yml run --rm webapp bash`
         1. In the bash: `python manage.py collectstatic`
         1. Type `exit` to leave the bash
-    1. `docker-compose -f prod.yml up -d`, `docker-compose -f prod.yml down` to take the plateforme "down"
-
-1. Add the continuous integration/deployment feature by mdofiying the post receive
+    1. `docker-compose -f prod.yml up`, `Ctrl+c` to "gracefully stop", `docker-compose -f prod.yml down` to take the plateforme "down"
+1. To launch the platform with continuous integration
+    1. Add the following lines to the bottom of the production post-receive file: `nano prod/[PLATFORM NAME]/hooks/post-receive`
         ```bash
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml down
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml build
