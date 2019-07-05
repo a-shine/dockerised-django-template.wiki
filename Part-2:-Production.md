@@ -83,7 +83,7 @@ On a clean Ubuntu server installation as root.
         SECRET_KEY = '[SECRET KEY]'
 
         # SECURITY WARNING: don't run with debug turned on in production!
-        DEBUG = True
+        DEBUG = False
 
         ALLOWED_HOSTS = [
         	'[SERVER IP//SERVER DOMAIN]'
