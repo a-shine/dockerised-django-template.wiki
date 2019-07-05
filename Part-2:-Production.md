@@ -42,7 +42,7 @@ On a clean Ubuntu server installation as root.
     output:
     docker-compose version [VERSION NUMBER], build [BUILD NUMBER]
     ```
-### Implementing Continuous Integration (/!\ The steps above are required)
+### Implementing Continuous Integration
 * On the production server
     1. `cd && mkdir prod && mkdir github`
     1. `cd github` and `mkdir [PLATEFORME NAME]`, `cd` back to home directory
