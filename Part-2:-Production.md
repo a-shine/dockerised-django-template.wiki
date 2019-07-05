@@ -107,7 +107,7 @@ On a clean Ubuntu server installation as root.
     1. `cd hooks && nano post-receive`
         ```bash
         #!/bin/sh
-        git --work-tree=/home/[USER]/github/[PLATEFORME NAME] --git-dir=/home/[USER]/github/version_repo/[PLATEFORME NAME].git checkout -f
+        git --work-tree=/home/[USER]/github/[PLATEFORME NAME] --git-dir=/home/[USER]/prod/[PLATEFORME NAME].git checkout -f
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml down
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml build
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml up -d
