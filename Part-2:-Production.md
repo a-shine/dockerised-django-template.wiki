@@ -92,4 +92,8 @@ On a clean Ubuntu server installation as root.
 1. Lauch the plateform (in detached mode - daemonised)
     1. `docker-compose -f prod.yml build`
     1. `docker-compose -f prod.yml up db_main`, wait till output: `mysqld: ready for connection`, `Ctrl+c` to "gracefully stop"
+    1. Generate a static file with the correct permissions before lauching plateforme
+        1. `docker-compose -f [prod.yml] run --rm webapp bash`
+        1. In the bash: `python manage.py collectstatic`
+        1. Type `exit` to leave the bash
     1. `docker-compose -f prod.yml up -d`
