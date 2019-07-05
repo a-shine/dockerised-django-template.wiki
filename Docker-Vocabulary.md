@@ -1,3 +1,20 @@
+# Docker
+List all containers:
+
+`docker ps -aq`
+
+Stop running containers:
+
+`docker stop $(docker ps -aq)`
+
+Remove containers:
+
+`docker rm $(docker ps -aq)`
+
+Remove images:
+
+`docker rmi $(docker images -q)`
+# Docker-Compose
 To build an __image__:
 
 `docker-compose -f [PARAMETERS.yml] build`
