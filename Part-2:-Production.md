@@ -42,8 +42,26 @@ On a clean Ubuntu server installation as root.
     output:
     docker-compose version [VERSION NUMBER], build [BUILD NUMBER]
     ```
+### Implementing Continuous Integration (/!\ The steps above are required)
+* On the production server
+    1. `cd && mkdir prod && mkdir github`
+    1. `cd github` and `mkdir [PLATEFORME NAME]`, `cd` back to home directory
+    1. `cd prod` and `mkdir [PLATEFORME NAME] && cd [PLATEFORME NAME]`
+    1. `git init --bare`
+    1. `cd hooks && nano post-receive`
+        ```bash
+        #!/bin/sh
+        git --work-tree=/home/[USER]/github/[PLATEFORME NAME] --git-dir=/home/[USER]/prod/[PLATEFORME NAME].git checkout -f
+        ```
+    1. `chmod +x post-receive`
+* On the dev computer
+    1. On first installation 
+        1. `git remote add production ssh://[USER]@[SERVER IP:SSH PORT]/home/[USER]/github/[PLATEFORME NAME]`
+        1. `git push production master`
+    1. Every time you want to post an update
+        1. `git push production master`
+
 ### Dockerised Django Setup
-1. Clone Dockerised Django repository from github
 1. The following files need to be modified before the Docker image can be put into production
     1. In [`/docker/prod/webapp/Dockerfile`](https://github.com/a-shine/dockerised-django-template/blob/master/docker/prod/webapp/Dockerfile)
         1. Change the `[USER]` to your preference
@@ -98,24 +116,9 @@ On a clean Ubuntu server installation as root.
         1. Type `exit` to leave the bash
     1. `docker-compose -f prod.yml up -d`, `docker-compose -f prod.yml down` to take the plateforme "down"
 
-### Implementing Continuous Integration (/!\ The steps above are required)
-* On the production server
-    1. `cd && mkdir prod && mkdir github`
-    1. `cd github` and `mkdir [PLATEFORME NAME]`, `cd` back to home directory
-    1. `cd prod` and `mkdir [PLATEFORME NAME] && cd [PLATEFORME NAME]`
-    1. `git init --bare`
-    1. `cd hooks && nano post-receive`
+1. Add the continuous integration/deployment feature by mdofiying the post receive
         ```bash
-        #!/bin/sh
-        git --work-tree=/home/[USER]/github/[PLATEFORME NAME] --git-dir=/home/[USER]/prod/[PLATEFORME NAME].git checkout -f
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml down
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml build
         docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml up -d
         ```
-    1. `chmod +x post-receive`
-* On the dev computer
-    1. On first installation 
-        1. `git remote add production ssh://[USER]@[SERVER IP:SSH PORT]/home/[USER]/github/[PLATEFORME NAME]`
-        1. `git push production master`
-    1. Every time you want to post an update
-        1. `git push production master`
