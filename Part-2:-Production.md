@@ -107,8 +107,15 @@ __On the production server:__
 1. `cd hooks && nano post-receive`
     ```bash
     #!/bin/sh
-    git --work-tree=/home/linexio/github/[PLATEFORME NAME] --git-dir=/home/linexio/github/version_repo/[PLATEFORME NAME].git checkout -f
+    git --work-tree=/home/[USER]/github/[PLATEFORME NAME] --git-dir=/home/[USER]/github/version_repo/[PLATEFORME NAME].git checkout -f
     docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml down
     docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml build
     docker-compose -f /home/[USER]/github/[PLATEFORME NAME]/prod.yml up -d
     ```
+1. chmod +x post-receive
+__On the dev computer:__
+1. On first installation 
+    1. `git remote add production ssh://[USER]@[SERVER IP:SSH PORT]/home/[USER]/github/[PLATEFORME NAME]`
+    1. `git push production master`
+1. Every time you want to post an update
+    1. `git push production master`
