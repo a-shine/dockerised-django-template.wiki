@@ -116,6 +116,7 @@ On a clean Ubuntu server installation as root.
         1. In the bash: `python manage.py collectstatic`
         1. Type `exit` to leave the bash
     1. `docker-compose -f prod.yml up`, `Ctrl+c` to "gracefully stop", `docker-compose -f prod.yml down` to take the platform "down"
+    1. BEWARE, when `Debug = False` the default Django "Hello World" page is not loaded. Hence, it is normal to have a page not found error
 1. To launch the platform with continuous integration
     1. Add the following lines to the bottom of the production post-receive file: `nano prod/[PLATFORM NAME]/hooks/post-receive`
         ```bash
