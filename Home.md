@@ -11,7 +11,7 @@ __Docker images__
 * nginx:latest
 
 __Python libraries__
-* Django==2.1.7,<2.2.0
+* Django==2.1.11,<2.2.0
 * celery==4.2.2,<4.3.0
 * redis==3.2.1,<3.3.0
 * mysqlclient==1.4.2,<1.5.0
