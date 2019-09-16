@@ -43,20 +43,21 @@ On a clean Ubuntu server installation as root.
     docker-compose version [VERSION NUMBER], build [BUILD NUMBER]
     ```
 ### Implementing Continuous Integration
-* On the production server
-    1. `cd && mkdir prod && mkdir github`
-    1. `cd github` and `mkdir [PLATFORM NAME]`, `cd` back to home directory
-    1. `cd prod` and `mkdir [PLATFORM NAME] && cd [PLATFORM NAME]`
-    1. `git init --bare`
+* On the production server in the home dir
+    1. `cd && mkdir prod`
+    1. `cd prod`
+    1. `git init --bare plateforme.git`
+    1. `cd plateforme.git`
     1. `cd hooks && nano post-receive`
+    1. Copy the following script into the `post-receive` file replacing [USER] by the production server user : 
         ```bash
         #!/bin/sh
-        git --work-tree=/home/[USER]/github/[PLATFORM NAME] --git-dir=/home/[USER]/prod/[PLATFORM NAME].git checkout -f
+        git --work-tree=/home/[USER]/prod --git-dir=/home/[USER]/prod/plateforme.git checkout -f
         ```
-    1. `chmod +x post-receive`
+    1. Make the `post-receive` file executable : `chmod +x post-receive`
 * On the dev computer
     1. On first installation 
-        1. `git remote add production ssh://[USER]@[SERVER IP:SSH PORT]/home/[USER]/prod/[PLATFORM NAME].git`
+        1. `git remote add production ssh://[USER]@[SERVER IP]:[SSH PORT]/home/[USER]/prod/plateforme.git`
         1. `git push production master`
     1. Every time you want to post an update
         1. `git push production master`
